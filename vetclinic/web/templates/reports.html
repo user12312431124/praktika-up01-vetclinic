@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Отчёты{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Печатные формы</h1>
+  <p class="muted">Паспорт питомца (.docx), график прививок (.xlsx), направление на анализ (.pdf).</p>
+
+  <h2>По питомцу</h2>
+  <table>
+    <thead><tr><th>Питомец</th><th>Владелец</th><th>Отчёты</th></tr></thead>
+    <tbody>
+      {% for p in pets %}
+      <tr>
+        <td>{{ p.name }}</td>
+        <td>{{ p.owner_name }}</td>
+        <td>
+          <a class="btn" href="/reports/passport/{{ p.pet_id }}">Паспорт DOCX</a>
+          <a class="btn secondary" href="/reports/xlsx?pet_id={{ p.pet_id }}">Прививки XLSX</a>
+          <a class="btn secondary" href="/reports/pdf/{{ p.pet_id }}">Направление PDF</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <p style="margin-top:16px">
+    <a class="btn" href="/reports/xlsx">График прививок по всем питомцам (.xlsx)</a>
+  </p>
+</div>
+
+<div class="card">
+  <h2>Сводка расчётов</h2>
+  <table>
+    <thead>
+      <tr><th>Питомец</th><th>Приёмы</th><th>Вакцинации</th><th>Итого</th><th>К оплате</th></tr>
+    </thead>
+    <tbody>
+      {% for b in billing %}
+      <tr>
+        <td>{{ b.pet_name }}</td>
+        <td>{{ '%.2f'|format(b.appointments_total) }}</td>
+        <td>{{ '%.2f'|format(b.vaccinations_total) }}</td>
+        <td>{{ '%.2f'|format(b.grand_total) }}</td>
+        <td>{{ '%.2f'|format(b.unpaid_total) }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

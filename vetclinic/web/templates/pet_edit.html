@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Изменить питомца{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Изменить питомца #{{ pet.pet_id }}</h1>
+  <form method="post" action="/pets/edit/{{ pet.pet_id }}">
+    <label>Владелец
+      <select name="owner_id" required>
+        {% for o in owners %}
+        <option value="{{ o.owner_id }}" {% if o.owner_id == pet.owner_id %}selected{% endif %}>{{ o.full_name }}</option>
+        {% endfor %}
+      </select>
+    </label><br><br>
+    <label>Кличка<input name="name" value="{{ pet.name }}" required></label><br><br>
+    <label>Вид<input name="species" value="{{ pet.species }}" required></label><br><br>
+    <label>Порода<input name="breed" value="{{ pet.breed or '' }}"></label><br><br>
+    <label>Пол
+      <select name="gender">
+        <option {% if pet.gender == 'Самка' %}selected{% endif %}>Самка</option>
+        <option {% if pet.gender == 'Самец' %}selected{% endif %}>Самец</option>
+      </select>
+    </label><br><br>
+    <label>Дата рождения<input type="date" name="birth_date" value="{{ pet.birth_date or '' }}"></label><br><br>
+    <label>Окрас<input name="color" value="{{ pet.color or '' }}"></label><br><br>
+    <label>Отметины<input name="coat_marks" value="{{ pet.coat_marks or '' }}"></label><br><br>
+    <label>Клеймо<input name="stamp" value="{{ pet.stamp or '' }}"></label><br><br>
+    <label>Чип<input name="chip_number" value="{{ pet.chip_number or '' }}"></label><br><br>
+    <button type="submit">Сохранить изменения</button>
+    <a class="btn secondary" href="/pets">Отмена</a>
+  </form>
+</div>
+{% endblock %}

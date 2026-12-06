@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Прививки{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Прививки</h1>
+  <p class="muted">Цена берётся из прайса вакцины, дата ревакцинации считается автоматически.</p>
+  <form class="inline" method="get">
+    <label>Поиск<input name="q" value="{{ q }}"></label>
+    <button type="submit">Найти</button>
+  </form>
+  <div class="two-col">
+    <div>
+      <table>
+        <thead>
+          <tr><th>Питомец</th><th>Вакцина</th><th>Дата</th><th>След.</th><th>Цена</th><th></th></tr>
+        </thead>
+        <tbody>
+          {% for v in vaccinations %}
+          <tr>
+            <td>{{ v.pet_name }}</td>
+            <td>{{ v.vaccine_name }}</td>
+            <td>{{ v.vaccination_date }}</td>
+            <td>{{ v.next_due_date }}</td>
+            <td>{{ '%.2f'|format(v.price) }} ₽</td>
+            <td class="actions">
+              <a class="btn secondary" href="/vaccinations/edit/{{ v.vaccination_id }}">Изменить</a>
+              <form method="post" action="/vaccinations/delete/{{ v.vaccination_id }}" onsubmit="return confirm('Удалить?')">
+                <button class="danger" type="submit">Удалить</button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <h2>Добавить прививку</h2>
+      <form method="post" action="/vaccinations/add">
+        <label>Питомец
+          <select name="pet_id">{% for p in pets %}<option value="{{ p.pet_id }}">{{ p.name }}</option>{% endfor %}</select>
+        </label><br><br>
+        <label>Вакцина
+          <select name="vaccine_id">
+            {% for v in vaccines %}
+            <option value="{{ v.vaccine_id }}">{{ v.name }} — {{ '%.2f'|format(v.price) }} ₽</option>
+            {% endfor %}
+          </select>
+        </label><br><br>
+        <label>Дата<input type="date" name="vaccination_date" required></label><br><br>
+        <label>Серия<input name="batch_number"></label><br><br>
+        <button type="submit">Сохранить</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

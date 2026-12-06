@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Владельцы{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Владельцы</h1>
+  <form class="inline" method="get">
+    <label>Поиск<input name="q" value="{{ q }}" placeholder="ФИО, телефон, адрес"></label>
+    <button type="submit">Найти</button>
+  </form>
+
+  <div class="two-col">
+    <div>
+      <h2>Список</h2>
+      <table>
+        <thead><tr><th>ID</th><th>ФИО</th><th>Телефон</th><th>Адрес</th><th></th></tr></thead>
+        <tbody>
+          {% for o in owners %}
+          <tr>
+            <td>{{ o.owner_id }}</td>
+            <td>{{ o.full_name }}</td>
+            <td>{{ o.phone }}</td>
+            <td>{{ o.address or '' }}</td>
+            <td class="actions">
+              <a class="btn secondary" href="/owners/edit/{{ o.owner_id }}">Изменить</a>
+              <form method="post" action="/owners/delete/{{ o.owner_id }}" onsubmit="return confirm('Удалить?')">
+                <button class="danger" type="submit">Удалить</button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <h2>Добавить</h2>
+      <form method="post" action="/owners/add">
+        <label>ФИО<input name="full_name" required></label><br><br>
+        <label>Телефон<input name="phone" required></label><br><br>
+        <label>Email<input name="email"></label><br><br>
+        <label>Адрес<input name="address"></label><br><br>
+        <button type="submit">Сохранить</button>
+      </form>
+      <h2 style="margin-top:24px">Импорт CSV</h2>
+      <form method="post" action="/owners/import" enctype="multipart/form-data">
+        <input type="file" name="file" accept=".csv" required>
+        <button type="submit">Импортировать</button>
+      </form>
+      <p class="muted">Колонки: full_name, phone, email, address</p>
+    </div>
+  </div>
+</div>
+{% endblock %}

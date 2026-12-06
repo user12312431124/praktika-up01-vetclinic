@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Изменить прививку{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Изменить прививку #{{ item.vaccination_id }}</h1>
+  <form method="post" action="/vaccinations/edit/{{ item.vaccination_id }}">
+    <label>Питомец
+      <select name="pet_id">
+        {% for p in pets %}
+        <option value="{{ p.pet_id }}" {% if p.pet_id == item.pet_id %}selected{% endif %}>{{ p.name }}</option>
+        {% endfor %}
+      </select>
+    </label><br><br>
+    <label>Вакцина
+      <select name="vaccine_id">
+        {% for v in vaccines %}
+        <option value="{{ v.vaccine_id }}" {% if v.vaccine_id == item.vaccine_id %}selected{% endif %}>
+          {{ v.name }} — {{ '%.2f'|format(v.price) }} ₽
+        </option>
+        {% endfor %}
+      </select>
+    </label><br><br>
+    <label>Дата<input type="date" name="vaccination_date" value="{{ item.vaccination_date or '' }}" required></label><br><br>
+    <label>След. прививка<input type="date" name="next_due_date" value="{{ item.next_due_date or '' }}"></label><br><br>
+    <label>Серия<input name="batch_number" value="{{ item.batch_number or '' }}"></label><br><br>
+    <label>Цена, ₽<input type="number" step="0.01" name="price" value="{{ item.price }}"></label><br><br>
+    <label><input type="checkbox" name="paid" {% if item.paid %}checked{% endif %}> Оплачено</label><br><br>
+    <button type="submit">Сохранить изменения</button>
+    <a class="btn secondary" href="/vaccinations">Отмена</a>
+  </form>
+</div>
+{% endblock %}

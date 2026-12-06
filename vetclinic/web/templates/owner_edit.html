@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Изменить владельца{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Изменить владельца #{{ owner.owner_id }}</h1>
+  <form method="post" action="/owners/edit/{{ owner.owner_id }}">
+    <label>ФИО<input name="full_name" value="{{ owner.full_name }}" required></label><br><br>
+    <label>Телефон<input name="phone" value="{{ owner.phone }}" required></label><br><br>
+    <label>Email<input name="email" value="{{ owner.email or '' }}"></label><br><br>
+    <label>Адрес<input name="address" value="{{ owner.address or '' }}"></label><br><br>
+    <button type="submit">Сохранить изменения</button>
+    <a class="btn secondary" href="/owners">Отмена</a>
+  </form>
+</div>
+{% endblock %}

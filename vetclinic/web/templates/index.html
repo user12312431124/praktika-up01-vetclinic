@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Главная — Ветклиника{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Ветеринарная клиника</h1>
+  <p class="muted">Регистрация владельцев и питомцев, запись на приём, история прививок, расчёт стоимости и печать паспорта.</p>
+  <div class="grid">
+    <div class="stat"><div class="n">{{ owners_count }}</div><div class="l">Владельцев</div></div>
+    <div class="stat"><div class="n">{{ pets_count }}</div><div class="l">Питомцев</div></div>
+    <div class="stat"><div class="n">{{ appointments_count }}</div><div class="l">Приёмов</div></div>
+    <div class="stat"><div class="n">{{ vaccinations_count }}</div><div class="l">Прививок</div></div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Расчёт по питомцам</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Питомец</th><th>Владелец</th><th>Приёмы</th><th>Вакцинации</th><th>Итого</th><th>К оплате</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for b in billing %}
+      <tr>
+        <td>{{ b.pet_name }}</td>
+        <td>{{ b.owner_name }}</td>
+        <td>{{ '%.2f'|format(b.appointments_total) }} ₽</td>
+        <td>{{ '%.2f'|format(b.vaccinations_total) }} ₽</td>
+        <td><b>{{ '%.2f'|format(b.grand_total) }} ₽</b></td>
+        <td>{{ '%.2f'|format(b.unpaid_total) }} ₽</td>
+      </tr>
+      {% else %}
+      <tr><td colspan="6">Нет данных</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

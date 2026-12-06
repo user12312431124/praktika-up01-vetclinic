@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Питомцы{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Питомцы</h1>
+  <form class="inline" method="get">
+    <label>Поиск<input name="q" value="{{ q }}"></label>
+    <button type="submit">Найти</button>
+  </form>
+  <div class="two-col">
+    <div>
+      <table>
+        <thead>
+          <tr><th>ID</th><th>Кличка</th><th>Вид</th><th>Пол</th><th>Владелец</th><th>Окрас</th><th></th></tr>
+        </thead>
+        <tbody>
+          {% for p in pets %}
+          <tr>
+            <td>{{ p.pet_id }}</td>
+            <td>{{ p.name }}</td>
+            <td>{{ p.species }}</td>
+            <td>{{ p.gender }}</td>
+            <td>{{ p.owner_name }}</td>
+            <td>{{ p.color or '' }}</td>
+            <td class="actions">
+              <a class="btn secondary" href="/pets/edit/{{ p.pet_id }}">Изменить</a>
+              <form method="post" action="/pets/delete/{{ p.pet_id }}" onsubmit="return confirm('Удалить?')">
+                <button class="danger" type="submit">Удалить</button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <h2>Добавить питомца</h2>
+      <form method="post" action="/pets/add">
+        <label>Владелец
+          <select name="owner_id" required>
+            {% for o in owners %}<option value="{{ o.owner_id }}">{{ o.full_name }}</option>{% endfor %}
+          </select>
+        </label><br><br>
+        <label>Кличка<input name="name" required></label><br><br>
+        <label>Вид<input name="species" value="собака" required></label><br><br>
+        <label>Порода<input name="breed"></label><br><br>
+        <label>Пол
+          <select name="gender"><option>Самка</option><option>Самец</option></select>
+        </label><br><br>
+        <label>Дата рождения<input type="date" name="birth_date"></label><br><br>
+        <label>Окрас<input name="color"></label><br><br>
+        <label>Отметины<input name="coat_marks"></label><br><br>
+        <label>Клеймо<input name="stamp"></label><br><br>
+        <label>Чип<input name="chip_number"></label><br><br>
+        <button type="submit">Сохранить</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}
